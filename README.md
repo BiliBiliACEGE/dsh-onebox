@@ -1,5 +1,7 @@
 # DSH OneBox
 
+**English** · [简体中文](README.zh.md)
+
 **One DeepSeek Harness plugin, five enhancements, one switch each.**
 
 Install it once, then in **Settings → DSH OneBox** turn on the features you
