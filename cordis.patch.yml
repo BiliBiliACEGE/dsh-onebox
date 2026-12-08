@@ -1,0 +1,5 @@
+# dsh-onebox bundle patch: inserts the merged plugin's single row.
+- insert:
+    - id: dsh-onebox
+      name: 'dsh-onebox'
+      config: {}

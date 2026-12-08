@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="A Harness window: the directory switcher open in the header, the recycle bin in the sidebar, the task estimate strip under the composer, and the feature switch page with an MCP server card">
+  <rect x="0" y="0" width="640" height="300" fill="#f4f6f8"/>
+
+  <!-- window frame -->
+  <rect x="32" y="24" width="576" height="252" rx="12" fill="#ffffff" stroke="#d8dee6" stroke-width="2"/>
+
+  <!-- sidebar -->
+  <rect x="33" y="25" width="150" height="250" rx="11" fill="#eef2f6"/>
+  <rect x="182" y="25" width="1" height="250" fill="#d8dee6"/>
+
+  <!-- sidebar rows -->
+  <g fill="#c9d3de">
+    <rect x="48" y="46" width="96" height="9" rx="4.5"/>
+    <rect x="48" y="68" width="118" height="9" rx="4.5"/>
+    <rect x="48" y="90" width="84" height="9" rx="4.5"/>
+  </g>
+  <!-- recycle-bin row highlighted -->
+  <rect x="42" y="108" width="132" height="24" rx="7" fill="#dbe6f2"/>
+  <g stroke="#2f6f5e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 114.5h11"/>
+    <path d="M55.6 114.5v-1.8h3.6v1.8"/>
+    <path d="M54.2 114.5l.7 7.6h6.2l.7-7.6"/>
+  </g>
+  <rect x="70" y="115" width="58" height="8" rx="4" fill="#9fb4ca"/>
+  <g fill="#c9d3de">
+    <rect x="48" y="144" width="102" height="9" rx="4.5"/>
+    <rect x="48" y="166" width="72" height="9" rx="4.5"/>
+  </g>
+
+  <!-- main column -->
+  <rect x="198" y="24" width="410" height="252" rx="12" fill="#ffffff"/>
+
+  <!-- session header with the directory button -->
+  <rect x="198" y="25" width="410" height="44" fill="#fbfcfd"/>
+  <rect x="198" y="69" width="410" height="1" fill="#e3e8ee"/>
+  <rect x="214" y="42" width="132" height="10" rx="5" fill="#b9c6d5"/>
+  <rect x="446" y="34" width="146" height="26" rx="8" fill="#eaf1f8" stroke="#b8d0e6" stroke-width="1.6"/>
+  <g stroke="#3d7ea6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M456 41.5c0-1 .9-1.9 1.9-1.9h4.4l2.3 2.6h8.2c1 0 1.9.9 1.9 1.9v8.4c0 1-.9 1.9-1.9 1.9h-14.9c-1 0-1.9-.9-1.9-1.9z"/>
+  </g>
+  <rect x="482" y="43" width="100" height="8" rx="4" fill="#7ba3c4"/>
+
+  <!-- conversation rows -->
+  <g fill="#e7ecf2">
+    <rect x="214" y="86" width="300" height="9" rx="4.5"/>
+    <rect x="214" y="104" width="356" height="9" rx="4.5"/>
+    <rect x="214" y="122" width="252" height="9" rx="4.5"/>
+    <rect x="214" y="146" width="330" height="9" rx="4.5"/>
+    <rect x="214" y="164" width="286" height="9" rx="4.5"/>
+  </g>
+
+  <!-- composer -->
+  <rect x="214" y="196" width="378" height="46" rx="10" fill="#ffffff" stroke="#d8dee6" stroke-width="1.8"/>
+  <rect x="230" y="214" width="196" height="9" rx="4.5" fill="#dde4ec"/>
+  <circle cx="572" cy="219" r="12" fill="#3d7ea6"/>
+  <path d="M566.5 219h11M572.5 214.5l5 4.5-5 4.5" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- task estimate strip under the composer -->
+  <rect x="214" y="250" width="180" height="17" rx="8.5" fill="#eef4fa" stroke="#c9dcee" stroke-width="1.4"/>
+  <g stroke="#3d7ea6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="228" cy="258.5" r="4.6"/>
+    <path d="M228 255.6v3l2 1.3"/>
+  </g>
+  <rect x="238" y="255" width="86" height="7" rx="3.5" fill="#8fb3d2"/>
+  <rect x="330" y="255" width="54" height="7" rx="3.5" fill="#b9cee1"/>
+
+  <!-- feature switch page card, floating over the conversation -->
+  <rect x="316" y="76" width="288" height="112" rx="10" fill="#ffffff" stroke="#c7d4e2" stroke-width="2"/>
+  <rect x="330" y="88" width="88" height="10" rx="5" fill="#8fb3d2"/>
+  <rect x="330" y="104" width="176" height="7" rx="3.5" fill="#dde4ec"/>
+
+  <!-- feature rows with switches (right-aligned) -->
+  <g>
+    <rect x="330" y="120" width="112" height="8" rx="4" fill="#b9c6d5"/>
+    <rect x="546" y="118" width="30" height="15" rx="7.5" fill="#3d7ea6"/>
+    <circle cx="568" cy="125.5" r="5.5" fill="#ffffff"/>
+
+    <rect x="330" y="140" width="94" height="8" rx="4" fill="#b9c6d5"/>
+    <rect x="546" y="138" width="30" height="15" rx="7.5" fill="#3d7ea6"/>
+    <circle cx="568" cy="145.5" r="5.5" fill="#ffffff"/>
+
+    <!-- MCP row, highlighted as the newest one -->
+    <rect x="322" y="154" width="268" height="26" rx="7" fill="#eef4fa"/>
+    <rect x="330" y="160" width="108" height="8" rx="4" fill="#5b87ad"/>
+    <rect x="330" y="171" width="150" height="6" rx="3" fill="#b9cee1"/>
+    <rect x="546" y="158" width="30" height="15" rx="7.5" fill="#3d7ea6"/>
+    <circle cx="568" cy="165.5" r="5.5" fill="#ffffff"/>
+  </g>
+
+  <!-- MCP server status chips inside the card -->
+  <g>
+    <circle cx="336" cy="196" r="3.4" fill="#3f9c72"/>
+    <rect x="344" y="192" width="66" height="7" rx="3.5" fill="#c9d3de"/>
+    <circle cx="432" cy="196" r="3.4" fill="#3f9c72"/>
+    <rect x="440" y="192" width="52" height="7" rx="3.5" fill="#c9d3de"/>
+    <circle cx="512" cy="196" r="3.4" fill="#c9822f"/>
+    <rect x="520" y="192" width="42" height="7" rx="3.5" fill="#c9d3de"/>
+  </g>
+</svg>

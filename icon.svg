@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="DSH Enhance">
+  <g fill="none" stroke="#3d7ea6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.2 10.6c0-1.5 1.2-2.7 2.7-2.7h5.6l3.1 3.5h11.5c1.5 0 2.7 1.2 2.7 2.7v12.6c0 1.5-1.2 2.7-2.7 2.7H7.9c-1.5 0-2.7-1.2-2.7-2.7z"/>
+    <path d="M11.4 20.9h7.2"/>
+  </g>
+  <g fill="none" stroke="#c9822f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 16.9v8.4"/>
+    <path d="M19.8 21.1h8.4"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH OneBox",
+    "description": "One plugin, five upgrades, one switch each. Turn on what you need in Settings, and leave the rest off — a switched-off feature is never mounted, so it costs nothing. Workspace directory switcher: change a task's working directory from the conversation header, and claim tasks that fell out of their Workspace group. Open-with and Send-to menu: add a program to a file type's association list, or send a file to a Send-to target, without touching the registry (Windows only). Session recycle bin: the delete button moves a conversation into a recycle bin you can restore from, instead of erasing it outright. Task estimate: elapsed time and token use under the composer, with an estimate from this session's per-turn average. MCP server manager: add, start, stop and troubleshoot external MCP servers from one page, with live connection status and no hand-written YAML. Every colour comes from theme tokens, so the pages follow the active theme and colour scheme.",
+    "detail": "docs/DETAIL.md"
+  }
+}

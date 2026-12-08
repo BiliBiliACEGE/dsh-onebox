@@ -1,0 +1,65 @@
+{
+  "name": "dsh-onebox",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "One DSH plugin, five enhancements, each with its own switch: workspace directory switching, open-with & send-to, conversation recycle bin, task cost estimate, and MCP server management.",
+  "license": "MIT",
+  "author": "BiliBiliACEGE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BiliBiliACEGE/dsh-onebox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BiliBiliACEGE/dsh-onebox/issues"
+  },
+  "homepage": "https://github.com/BiliBiliACEGE/dsh-onebox#readme",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "powershell.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "mcp",
+    "model-context-protocol",
+    "workspace",
+    "recycle-bin",
+    "open-with",
+    "onebox"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  }
+}
