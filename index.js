@@ -3416,16 +3416,28 @@ function fail(code, message) {
 /** Directory name of the feature state. */
 const STATE_DIRNAME = 'dsh-onebox'
 
-function pluginDataRoot() {
-  const profile = process.env.DSH_PROFILE_DIR
+/**
+ * The profile directory.
+ *
+ * The Host exposes it through `profileContext`, which is the only reliable
+ * source: `DSH_PROFILE_DIR` is a per-execution variable the shell tools get,
+ * not something the plugin process necessarily carries. It falls back to the
+ * environment for a Host that mounts this plugin without that service.
+ */
+function profileDir(ctx) {
+  const profile = ctx?.get?.('profileContext')
+  if (profile !== undefined && typeof profile.dir === 'string' && profile.dir !== '') {
+    return profile.dir
+  }
+  const fromEnv = process.env.DSH_PROFILE_DIR
+  return fromEnv !== undefined && fromEnv !== '' ? fromEnv : undefined
+}
+
+function pluginDataRoot(ctx) {
+  const profile = profileDir(ctx)
+  if (profile !== undefined) return join(profile, 'plugin-data')
   const home = process.env.DSH_HOME
-  const base =
-    profile !== undefined && profile !== ''
-      ? join(profile, 'plugin-data')
-      : home !== undefined && home !== ''
-        ? join(home, 'plugin-data')
-        : undefined
-  return base
+  return home !== undefined && home !== '' ? join(home, 'plugin-data') : undefined
 }
 
 /**
@@ -3435,14 +3447,14 @@ function pluginDataRoot() {
  * profile has nowhere to store its state, which is a reason to run without
  * persistence, not a reason to throw.
  */
-function dataDir() {
-  const base = pluginDataRoot()
+function dataDir(ctx) {
+  const base = pluginDataRoot(ctx)
   return base === undefined ? undefined : join(base, STATE_DIRNAME)
 }
 
 /** Absolute path of the persisted feature state file. */
-function statePath() {
-  const directory = dataDir()
+function statePath(ctx) {
+  const directory = dataDir(ctx)
   return directory === undefined ? undefined : join(directory, 'features.json')
 }
 
@@ -3458,7 +3470,7 @@ function normalize(raw) {
 }
 
 async function readState(ctx) {
-  const file = statePath()
+  const file = statePath(ctx)
   if (file === undefined) return normalize(undefined)
   try {
     const text = await readFile(file, 'utf8')
@@ -3473,7 +3485,7 @@ async function readState(ctx) {
 }
 
 async function writeState(ctx, state) {
-  const file = statePath()
+  const file = statePath(ctx)
   if (file === undefined) return
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, `${JSON.stringify(state, null, 2)}\n`, 'utf8')
