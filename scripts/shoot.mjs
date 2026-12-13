@@ -222,6 +222,47 @@ async function main() {
     return r
   }
 
+  /**
+   * Collapse the left sidebar.
+   *
+   * The control is the shell's only toggle button, labelled "collapse the
+   * left sidebar"; it sits in the top-right of the sidebar itself. It is
+   * matched by that class rather than by its label, because the label is
+   * translated and the screenshot runs in the account's language.
+   */
+  const collapseSidebar = async () => {
+    const r = await evaluate(`(() => {
+      const hit = document.querySelector('button[class*="iconButton"][class*="toggle"]')
+      if (!hit) return 'not found'
+      hit.click()
+      return 'clicked'
+    })()`)
+    await sleep(1200)
+    const width = await evaluate(`(() => {
+      const n = document.querySelector('[class*="sidebar"]')
+      return n ? Math.round(n.getBoundingClientRect().width) : -1
+    })()`)
+    console.log(`sidebar collapse: ${r} (width now ${width}px)`)
+    return width
+  }
+
+  /** Bring the sidebar back, so its entries can be clicked again. */
+  const expandSidebar = async () => {
+    const r = await evaluate(`(() => {
+      const hit = document.querySelector('button[class*="iconButton"][class*="toggle"]')
+      if (!hit) return 'not found'
+      hit.click()
+      return 'clicked'
+    })()`)
+    await sleep(1200)
+    const width = await evaluate(`(() => {
+      const n = document.querySelector('[class*="sidebar"]')
+      return n ? Math.round(n.getBoundingClientRect().width) : -1
+    })()`)
+    console.log(`sidebar expand: ${r} (width now ${width}px)`)
+    return width
+  }
+
   await send('Network.enable')
   await send('Page.enable')
   await send('Runtime.enable')
@@ -242,17 +283,26 @@ async function main() {
   const skin = await evaluate(`document.documentElement.getAttribute('data-ds-theme-source') || ''`)
   console.log('theme source:', skin || '(default)')
 
-  // 1. The main window.
+  // The sidebar carries the shell's own navigation, which a shot of the
+  // plugin's surface does not need. It is collapsed once the page it leads
+  // to is already open, because a collapsed sidebar hides its entries.
+  // 1. The main window. An existing conversation would put the shooter's own
+  //    messages in the frame, so the empty composer is what gets captured.
+  await collapseSidebar()
   await shoot('01-main.png')
   await scanPrivacy('main')
 
-  // 2. The recycle bin panel.
+  // 2. The recycle bin panel: open it first, then collapse.
+  await expandSidebar()
   console.log('recycle bin:', await clickText('回收站'))
+  await collapseSidebar()
   await shoot('02-recycle-bin.png')
   await scanPrivacy('recycle-bin')
 
   // 3. The unassigned task panel.
+  await expandSidebar()
   console.log('unassigned:', await clickText('未分配任务'))
+  await collapseSidebar()
   await shoot('03-unassigned.png')
   await scanPrivacy('unassigned')
 
@@ -271,6 +321,7 @@ async function main() {
   })()`)
   console.log('onebox:', opened)
   await sleep(4500)
+  await collapseSidebar()
   await evaluate(`(async () => {
     const heading = [...document.querySelectorAll('h1,h2,h3,div,span')].find((n) => (n.textContent || '').trim() === '功能开关')
     if (heading) heading.scrollIntoView({ block: 'start' })
@@ -281,6 +332,26 @@ async function main() {
   await sleep(1500)
   await shoot('04-switches.png')
   await scanPrivacy('switches')
+
+  // 5. The MCP server manager. It registers as a settings section, so the
+  //    shell renders it as one of the panes on the plugins page.
+  const mcpNav = await evaluate(`(() => {
+    const nodes = [...document.querySelectorAll('a,button,[role="button"],[role="link"]')]
+    const hit = nodes.find((n) => {
+      const t = (n.textContent || '').trim()
+      return /MCP/.test(t) && t.length < 24
+    })
+    if (!hit) return 'not found'
+    hit.scrollIntoView({ block: 'center' })
+    hit.click()
+    return 'clicked: ' + hit.textContent.trim()
+  })()`)
+  console.log('mcp nav:', mcpNav)
+  if (mcpNav !== 'not found') {
+    await sleep(4000)
+    await shoot('05-mcp.png')
+    await scanPrivacy('mcp')
+  }
 
   ws.close()
   child.kill()

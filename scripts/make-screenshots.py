@@ -20,11 +20,11 @@ from PIL import Image
 
 TARGET_WIDTH = 1440
 
-# source name -> published name
+# source name -> published name, fraction of the frame to keep
 SHOTS = [
     ("01-main.png", "screenshot-1-main.png", 1.0),
     ("02-recycle-bin.png", "screenshot-2-recycle-bin.png", 1.0),
-    ("04-switches.png", "screenshot-3-switches.png", 0.8),
+    ("04-switches.png", "screenshot-3-switches.png", 0.82),
 ]
 
 
@@ -39,14 +39,14 @@ def main() -> None:
     src_dir, dst_dir = sys.argv[1], sys.argv[2]
     os.makedirs(dst_dir, exist_ok=True)
 
-    for source, target, keep_height in SHOTS:
+    for source, target, keep in SHOTS:
         source_path = os.path.join(src_dir, source)
         if not os.path.exists(source_path):
             print("missing", source_path)
             continue
         image = Image.open(source_path).convert("RGB")
-        if keep_height < 1.0:
-            image = image.crop((0, 0, image.width, int(image.height * keep_height)))
+        if keep < 1.0:
+            image = image.crop((0, 0, image.width, int(image.height * keep)))
         image = scale(image)
         out = os.path.join(dst_dir, target)
         image.save(out, "PNG", optimize=True)
