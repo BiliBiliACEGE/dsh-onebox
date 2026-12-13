@@ -4784,7 +4784,7 @@ window.__ModuleLoader__.load({
     const featureEn = {
       'section.title': 'DSH OneBox',
       'panel.title': 'Features',
-      'panel.desc': 'Pick which parts of DSH Enhance run. A switched-off feature is not mounted at all, so it costs nothing until you turn it back on.',
+      'panel.desc': 'Pick which parts of DSH OneBox run. A switched-off feature is not mounted at all, so it costs nothing until you turn it back on.',
       'panel.theme': 'Following the current theme: {name} · {scheme}.',
       'panel.foot': 'Changes apply immediately and are remembered for this profile.',
       'theme.unknown': 'the shell default',
@@ -4806,7 +4806,7 @@ window.__ModuleLoader__.load({
     const featureZh = {
       'section.title': 'DSH 万宝箱',
       'panel.title': '功能开关',
-      'panel.desc': '选择 DSH增强 要运行哪些部分。关掉的功能不会挂载，在你重新开启之前不占任何开销。',
+      'panel.desc': '选择 DSH 万宝箱 要运行哪些部分。关掉的功能不会挂载，在你重新开启之前不占任何开销。',
       'panel.theme': '正在跟随当前主题：{name} · {scheme}。',
       'panel.foot': '改动立即生效，并按当前 profile 记住。',
       'theme.unknown': '壳层默认',
