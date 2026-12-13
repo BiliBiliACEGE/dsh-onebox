@@ -2841,10 +2841,13 @@ const mcpManagerUnit = (() => {
   const TOOL_PARAMETERS = {
     type: 'object',
     additionalProperties: false,
+    // `required` is a JSON Schema keyword that lists property names at the object
+    // level; it is not a per-property flag. A boolean here makes strict schema
+    // validators reject the whole tool definition.
+    required: ['action'],
     properties: {
       action: {
         type: 'string',
-        required: true,
         enum: ['list', 'status', 'add', 'update', 'remove', 'enable', 'disable', 'reload', 'permission', 'confirmManagement'],
         description: '操作类型：list/status 只读；add/update/remove/enable/disable 修改本 profile 的 MCP 服务器清单；reload 把清单重新写入 profile 补丁；permission 设定 MCP 调用的权限挡位；confirmManagement 设定是否需要确认管理操作。',
       },
