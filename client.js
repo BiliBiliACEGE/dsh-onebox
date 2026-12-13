@@ -3615,7 +3615,12 @@ window.__ModuleLoader__.load({
       }
 
       const CSS = `
-  .mcpm_section{max-width:760px;color:var(--dsw-alias-label-primary);flex-direction:column;gap:16px;display:flex}
+  /* The panel is rendered in two places: as a settings section, where the host
+     supplies the page padding, and as a main view of its own, where nothing
+     does. The padding and the centred column therefore belong to the panel, and
+     the same numbers the recycle bin uses keep the two pages aligned. */
+  .mcpm_page{padding:24px 16px;box-sizing:border-box;background:var(--dsw-alias-bg-base);height:100%;overflow:auto}
+  .mcpm_section{max-width:760px;margin:0 auto;color:var(--dsw-alias-label-primary);flex-direction:column;gap:16px;display:flex}
   .mcpm_head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
   .mcpm_heading{margin:0;font-size:16px;font-weight:500;line-height:24px;color:var(--dsw-alias-label-primary)}
   .mcpm_intro{color:var(--dsw-alias-label-tertiary);margin:0;font-size:14px;line-height:22px;max-width:560px}
@@ -4155,17 +4160,18 @@ window.__ModuleLoader__.load({
             }, t('add'))))
 
         if (error !== undefined && state === undefined) {
-          return h('div', { className: 'mcpm_section' }, header,
+          return h('div', { className: 'mcpm_page' }, h('div', { className: 'mcpm_section' }, header,
             h('div', { className: 'mcpm_empty' },
               h('div', null, `${t('loadFailed')}: ${error}`),
               h('div', { style: { marginTop: '10px' } },
-                h('button', { type: 'button', className: 'mcpm_btn', onClick: () => { setError(undefined); void load() } }, t('retry')))))
+                h('button', { type: 'button', className: 'mcpm_btn', onClick: () => { setError(undefined); void load() } }, t('retry'))))))
         }
         if (state === undefined) {
-          return h('div', { className: 'mcpm_section' }, header, h('div', { className: 'mcpm_empty' }, t('loading')))
+          return h('div', { className: 'mcpm_page' },
+            h('div', { className: 'mcpm_section' }, header, h('div', { className: 'mcpm_empty' }, t('loading'))))
         }
 
-        return h('div', { className: 'mcpm_section' },
+        return h('div', { className: 'mcpm_page' }, h('div', { className: 'mcpm_section' },
           header,
           error !== undefined ? h('div', { className: 'mcpm_error' }, error) : null,
           note !== undefined ? h('div', { className: 'mcpm_note' }, note) : null,
@@ -4201,6 +4207,7 @@ window.__ModuleLoader__.load({
           h('div', { className: 'mcpm_footer' },
             h('div', null, `${t('storePath')}: ${state.storePath ?? ''}`),
             h('div', null, `${t('patchPath')}: ${state.patchPath ?? ''}`)))
+        )
       }
 
       /* ------------------------------------------------------------- apply */
