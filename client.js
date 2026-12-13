@@ -4205,6 +4205,28 @@ window.__ModuleLoader__.load({
 
       /* ------------------------------------------------------------- apply */
 
+      /** The sidebar glyph: a stack of server racks. */
+      function ServerGlyph({ size = 14 }) {
+        return h(
+          'svg',
+          {
+            viewBox: '0 0 16 16',
+            width: size,
+            height: size,
+            'aria-hidden': true,
+            fill: 'none',
+            stroke: 'currentColor',
+            strokeWidth: 1.4,
+            strokeLinecap: 'round',
+            strokeLinejoin: 'round',
+            style: { display: 'block' },
+          },
+          h('rect', { x: 2.4, y: 2.6, width: 11.2, height: 4.2, rx: 1.1 }),
+          h('rect', { x: 2.4, y: 9.2, width: 11.2, height: 4.2, rx: 1.1 }),
+          h('path', { d: 'M4.9 4.7h.01M4.9 11.3h.01' }),
+        )
+      }
+
       function apply(ctx) {
         const t = ctx.locale.bind(NS)
         ctx.effect(() => ctx.locale.register(NS, { zh: DICT.zh, en: DICT.en }), 'mcp-manager: dictionaries')
@@ -4217,6 +4239,10 @@ window.__ModuleLoader__.load({
           return () => { try { tag.remove() } catch { /* already detached */ } }
         }, 'mcp-manager: styles')
 
+        // The settings page is where this panel belongs when the host renders
+        // one. Hosts that replaced the settings page with the plugin manager
+        // have no such section, so the panel also gets a sidebar entry and a
+        // main view of its own - the same shape the recycle bin uses.
         ctx.slots.inject('settings.section', () => ctx.slots.register({
           name: 'settings.section',
           id: 'mcp-manager',
@@ -4224,6 +4250,19 @@ window.__ModuleLoader__.load({
           label: () => t('nav'),
           locale: NS,
         }, (props) => h(SettingsPage, { ...props, locale: localeTag(ctx) })))
+
+        ctx.effect(() => ctx.slots.inject('main', () => ctx.slots.register({
+          name: 'main',
+          key: 'mcp-manager',
+        }, () => h(SettingsPage, { t, locale: localeTag(ctx) }))), 'mcp-manager: main panel')
+
+        ctx.effect(() => ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+          name: 'sidebar.panellist',
+          id: 'mcp-manager',
+          order: 740,
+          label: () => t('nav'),
+          locale: NS,
+        }, () => h(ServerGlyph, { size: 16 }))), 'mcp-manager: sidebar entry')
       }
 
 

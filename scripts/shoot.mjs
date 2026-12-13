@@ -333,22 +333,22 @@ async function main() {
   await shoot('04-switches.png')
   await scanPrivacy('switches')
 
-  // 5. The MCP server manager. It registers as a settings section, so the
-  //    shell renders it as one of the panes on the plugins page.
+  // 5. The MCP server manager, which lives behind its own sidebar entry.
+  await expandSidebar()
   const mcpNav = await evaluate(`(() => {
-    const nodes = [...document.querySelectorAll('a,button,[role="button"],[role="link"]')]
+    const nodes = [...document.querySelectorAll('a,button,[role="button"]')]
     const hit = nodes.find((n) => {
-      const t = (n.textContent || '').trim()
-      return /MCP/.test(t) && t.length < 24
+      const label = (n.getAttribute('aria-label') || n.textContent || '').trim()
+      return /MCP/.test(label) && label.length < 24
     })
     if (!hit) return 'not found'
-    hit.scrollIntoView({ block: 'center' })
     hit.click()
-    return 'clicked: ' + hit.textContent.trim()
+    return 'clicked'
   })()`)
   console.log('mcp nav:', mcpNav)
   if (mcpNav !== 'not found') {
-    await sleep(4000)
+    await sleep(5000)
+    await collapseSidebar()
     await shoot('05-mcp.png')
     await scanPrivacy('mcp')
   }

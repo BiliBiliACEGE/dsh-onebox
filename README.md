@@ -13,7 +13,7 @@ need. A switched-off feature is never mounted, so it costs nothing.
 | **Open-with & Send-to** | File right-click menu | Add an "open with" program for a file extension, or send a file straight to a Send-to target. Changes are undoable and never touch the registry by hand (Windows only). |
 | **Session recycle bin** | Sidebar panel + delete button on each conversation row | Deleting moves a conversation into a recycle bin you can restore from; only emptying the bin erases it for good. |
 | **Task cost estimate** | Under the composer | Shows elapsed time and token use for the running task, plus an estimate based on this session's per-turn average. |
-| **MCP server manager** | Settings page | Add, enable, disable and troubleshoot external MCP servers from one page, with live connection status and tool lists — no hand-written YAML. |
+| **MCP server manager** | Left sidebar | Add, enable, disable and troubleshoot external MCP servers from one page, with live connection status and tool lists — no hand-written YAML. |
 
 ![The OneBox switches next to the recycle bin and unassigned-task entries in the sidebar](assets/screenshots/screenshot-3-switches.png)
 
@@ -91,6 +91,10 @@ This is the fifth unit and the only one that depends on host services:
   `mcp_bridge_call` agent tools) and `profileContext` (it writes the
   profile's patch block);
 - the page talks to `/api/mcp-manager/*`.
+
+The page opens from its own entry in the left sidebar, next to the recycle
+bin and the unassigned-task panel. It also registers as a settings section,
+so a host that still has a Settings page shows it there too.
 
 The merged plugin has a single `apply()`, so it cannot declare a separate
 inject list per unit. The dependency check therefore lives inside `apply()`:

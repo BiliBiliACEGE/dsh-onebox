@@ -1,15 +1,18 @@
 """Prepare the storefront screenshots for publishing.
 
 The browser captures the window at 2x device scale, which is too large for a
-storefront tile, and the shots come from a live profile, so two of them carry
-text that must not be published:
+storefront tile, and the shots come from a live profile, so several of them
+carry text that must not be published:
 
 - the plugin page shows the local install path in its source-info block;
-- the unassigned-task panel lists the tasks of the person taking the shot.
+- the MCP manager lists the shooter's own servers, their addresses, and the
+  paths of the profile files;
+- the unassigned-task panel lists the shooter's own tasks.
 
-The plugin page is cropped above the source block. The unassigned-task panel
-is dropped entirely and replaced by the recycle bin, whose empty state needs
-no private data.
+The plugin page is cropped above the source block. The MCP manager and the
+unassigned-task panel are dropped entirely: their content is the shooter's
+own configuration, and a shot of an empty instance would be less honest than
+no shot at all.
 
 Usage: python scripts/make-screenshots.py <source dir> <target dir>
 """
