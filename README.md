@@ -15,6 +15,8 @@ need. A switched-off feature is never mounted, so it costs nothing.
 | **Task cost estimate** | Under the composer | Shows elapsed time and token use for the running task, plus an estimate based on this session's per-turn average. |
 | **MCP server manager** | Settings page | Add, enable, disable and troubleshoot external MCP servers from one page, with live connection status and tool lists — no hand-written YAML. |
 
+![The OneBox switches next to the recycle bin and unassigned-task entries in the sidebar](assets/screenshots/screenshot-3-switches.png)
+
 ## Why one plugin
 
 These five used to be five separate plugins, each registering its own routes,
@@ -26,6 +28,10 @@ styles and locale namespace. Merged into one bundle you get:
 - **Theme and language follow automatically.** Panels read the active theme
   and colour scheme and use theme tokens throughout; all copy switches with
   the global language (English / 中文).
+
+![The main window, with the recycle bin and unassigned-task entries in the sidebar](assets/screenshots/screenshot-1-main.png)
+
+![The recycle bin, where deleted conversations wait until the bin is emptied](assets/screenshots/screenshot-2-recycle-bin.png)
 
 ## Install
 
