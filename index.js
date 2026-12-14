@@ -2665,20 +2665,48 @@ const mcpManagerUnit = (() => {
     return text.length > 400 ? `${text.slice(0, 400)}…` : text
   }
 
+  /**
+   * The model-facing tool names the registry currently offers.
+   *
+   * The registry's surface changed between DSH releases: older builds exposed
+   * `schemas()`, newer ones expose `getAll(scope)`. Asking for a surface that
+   * is not there throws, and a manager that swallowed the failure would report
+   * every server as holding no tools - which is what a broken registry looks
+   * like to a reader. Both accessors are tried, and an empty list is only
+   * reported when the registry itself says there is nothing.
+   */
+  function registeredToolNames(tools) {
+    const accessors = [
+      () => tools.getAll?.(),
+      () => tools.schemas?.(),
+    ]
+    for (const accessor of accessors) {
+      let entries
+      try {
+        entries = accessor()
+      } catch {
+        // This accessor does not exist on this build, or the root is not
+        // loaded yet. Try the next one.
+        continue
+      }
+      if (!Array.isArray(entries)) continue
+      const names = []
+      for (const entry of entries) {
+        const name = entry?.name
+        if (typeof name === 'string') names.push(name)
+      }
+      return names
+    }
+    return []
+  }
+
   /** Model-facing MCP tool names currently registered, grouped by server name. */
   function mcpToolsByServer(ctx) {
     const tools = ctx.get('tools')
     const grouped = new Map()
     if (tools === undefined) return grouped
-    let schemas = []
-    try {
-      schemas = tools.schemas() ?? []
-    } catch {
-      return grouped
-    }
-    for (const schema of schemas) {
-      const toolName = schema?.name
-      if (typeof toolName !== 'string' || !toolName.startsWith('mcp__')) continue
+    for (const toolName of registeredToolNames(tools)) {
+      if (!toolName.startsWith('mcp__')) continue
       const rest = toolName.slice(5)
       const split = rest.indexOf('__')
       if (split <= 0) continue
