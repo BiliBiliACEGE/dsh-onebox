@@ -1,6 +1,6 @@
 {
   "name": "dsh-onebox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "One DSH plugin, five enhancements, each with its own switch: workspace directory switching, open-with & send-to, conversation recycle bin, task cost estimate, and MCP server management.",
   "license": "MIT",
